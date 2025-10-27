@@ -15,7 +15,8 @@
  /* cabeçalho */
 
   header {
-    background-color: rgba(44, 94, 26, 0.9); /* verde-floresta */
+    flex-shrink: 0;
+    background-color: rgba(44, 94, 26, 0.902); /* verde-floresta */
     padding: 15px 40px;
     display: flex;
     align-items: center;
@@ -57,7 +58,7 @@
 
   .container {
     flex: 1;
-    padding: 210px 200px;
+    padding: 80px 100px;
     display: flex;
     justify-content: center;
   }
@@ -71,10 +72,9 @@
   }
   
   .grid {
-    width: 100%;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 35px;
     justify-items: center;
   }
   
@@ -85,8 +85,13 @@
     padding: 10px;
     transition: transform 0.3s, background-color 0.3s;
     cursor: pointer;
-    width: 180px;
+    width: 200px;
+    height: 260px;
     box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    overflow: hidden; /*impede que a imagem ultrapasse o card */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
   
   .card:hover {
@@ -96,13 +101,13 @@
   
   .card img {
     width: 100%;
-    height: 180px;
-    object-fit: cover;
+    height: 200px;
+    object-fit: contain;
     border-radius: 10px;
   }
   
   .card h3 {
-    margin-top: 10px;
+    margin-top: 5px;
     font-size: 1.1rem;
     color: #d4af37;
     font-weight: bold;
@@ -207,5 +212,58 @@
     padding: 10px;
     color: #d4af37;
     border-top: 1px solid rgba(255,255,255,0.2);
+  }
+
+
+
+/* Telas grandes (máximo 1200px) */
+@media (max-width: 1200px) {
+    .grid {
+      grid-template-columns: repeat(4, 1fr); /* 4 por linha */
+    }
+  }
+  
+  /* Tablets (máximo 900px) */
+  @media (max-width: 900px) {
+    .container {
+      padding: 60px 50px;
+    }
+    .grid {
+      grid-template-columns: repeat(3, 1fr); /* 3 por linha */
+      gap: 25px;
+    }
+    .card {
+      width: 180px;
+      height: 240px;
+    }
+  }
+  
+  /* Celulares grandes (máximo 600px) */
+  @media (max-width: 600px) {
+    .container {
+      padding: 50px 20px;
+    }
+    .grid {
+      grid-template-columns: repeat(2, 1fr); /* 2 por linha */
+      gap: 20px;
+    }
+    .card {
+      width: 150px;
+      height: 220px;
+    }
+    .card h3 {
+      font-size: 1rem;
+    }
+  }
+  
+  /* Celulares pequenos (máximo 400px) */
+  @media (max-width: 400px) {
+    .grid {
+      grid-template-columns: 1fr; /* um por linha */
+    }
+    .card {
+      width: 90%;
+      height: auto;
+    }
   }
   
